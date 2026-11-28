@@ -1,0 +1,242 @@
+.qvapay-wc-admin {
+	max-width: 920px;
+	margin: 20px 0 24px;
+	overflow: hidden;
+	border: 1px solid #dfe5ec;
+	border-radius: 12px;
+	background: #fff;
+	box-shadow: 0 4px 16px rgba(20, 35, 55, .045);
+}
+
+.qvapay-wc-admin__hero {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding: 24px 28px;
+	background: linear-gradient(115deg, #f3fbf9, #f6f8ff);
+}
+
+.qvapay-wc-admin__hero img {
+	flex: 0 0 auto;
+}
+
+.qvapay-wc-admin__hero h2 {
+	margin: 0 0 5px;
+	color: #172a3a;
+	font-size: 20px;
+}
+
+.qvapay-wc-admin__hero p {
+	margin: 0;
+	color: #5c6e7c;
+	font-size: 13px;
+}
+
+.qvapay-wc-admin__steps {
+	display: flex;
+	gap: 24px;
+	padding: 14px 28px;
+	border-top: 1px solid #e8edf1;
+	color: #425466;
+	font-size: 12px;
+}
+
+.qvapay-wc-admin__steps span {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.qvapay-wc-admin__steps b {
+	display: inline-grid;
+	width: 22px;
+	height: 22px;
+	place-items: center;
+	border-radius: 50%;
+	background: #e4f4ef;
+	color: #16846e;
+	font-size: 11px;
+}
+
+.qvapay-wc-webhook-url {
+	display: inline-block;
+	margin-top: 6px;
+	padding: 6px 9px;
+	border: 1px solid #dce5eb;
+	border-radius: 5px;
+	background: #f6f8fa;
+	color: #1a5364;
+	word-break: break-all;
+}
+
+.qvapay-wc-registration {
+	max-width: 920px;
+	margin: 20px 0 28px;
+	padding: 24px;
+	border: 1px solid #dfe5ec;
+	border-radius: 12px;
+	background: #fff;
+	box-shadow: 0 4px 16px rgba(20, 35, 55, .045);
+}
+
+.qvapay-wc-registration__heading {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+}
+
+.qvapay-wc-registration__eyebrow {
+	margin: 0 0 5px;
+	color: #16846e;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: .07em;
+}
+
+.qvapay-wc-registration__heading h3 {
+	margin: 0;
+	color: #172a3a;
+	font-size: 18px;
+}
+
+.qvapay-wc-registration__intro {
+	max-width: 720px;
+	margin: 12px 0 20px;
+	color: #5c6e7c;
+	font-size: 13px;
+	line-height: 1.65;
+}
+
+.qvapay-wc-registration__fields {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+}
+
+.qvapay-wc-registration__field {
+	min-width: 0;
+	padding: 15px;
+	border: 1px solid #e5eaf0;
+	border-radius: 9px;
+	background: #fbfcfd;
+}
+
+.qvapay-wc-registration__field-heading {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	margin-bottom: 10px;
+}
+
+.qvapay-wc-registration__field-heading h4 {
+	margin: 0;
+	color: #243746;
+	font-size: 13px;
+}
+
+.qvapay-wc-registration__field-heading .button {
+	min-height: 26px;
+	padding: 0 9px;
+	font-size: 11px;
+	line-height: 24px;
+}
+
+.qvapay-wc-registration__value {
+	display: block;
+	width: 100%;
+	padding: 9px 10px;
+	border: 1px solid #dce5eb;
+	border-radius: 5px;
+	background: #fff;
+	color: #1a5364;
+	font-size: 12px;
+	line-height: 1.55;
+	overflow-wrap: anywhere;
+	user-select: all;
+	box-sizing: border-box;
+}
+
+.qvapay-wc-registration__field > p {
+	margin: 9px 0 0;
+	color: #5c6e7c;
+	font-size: 12px;
+	line-height: 1.6;
+}
+
+.qvapay-wc-registration__tag {
+	color: #617282;
+	font-size: 11px;
+}
+
+.qvapay-wc-registration__note {
+	margin: 16px 0 0;
+	padding: 11px 13px;
+	border-left: 3px solid #6b8fc1;
+	background: #f4f7fb;
+	color: #41576b;
+	font-size: 12px;
+	line-height: 1.6;
+}
+
+.qvapay-wc-registration__status {
+	margin: 0;
+	color: #16846e;
+	font-size: 12px;
+}
+
+.qvapay-wc-registration__status:empty {
+	display: none;
+}
+
+.qvapay-wc-registration__status.is-error {
+	color: #b32d2e;
+}
+
+.qvapay-wc-registration__notice {
+	margin-top: 18px;
+	padding: 16px 18px;
+	border: 1px solid #d7e9e3;
+	border-radius: 8px;
+	background: #f3fbf8;
+	color: #405d56;
+	font-size: 12px;
+	line-height: 1.65;
+}
+
+.qvapay-wc-registration__notice ol {
+	margin: 8px 0 8px 20px;
+}
+
+.qvapay-wc-registration__notice p {
+	margin: 8px 0 0;
+}
+
+.qvapay-wc-icon {
+	width: auto;
+	height: 24px;
+	max-width: 90px;
+	margin-left: 6px;
+	vertical-align: middle;
+}
+
+@media (max-width: 782px) {
+	.qvapay-wc-admin__steps {
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.qvapay-wc-registration {
+		padding: 18px;
+	}
+
+	.qvapay-wc-registration__heading {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+
+	.qvapay-wc-registration__fields {
+		grid-template-columns: 1fr;
+	}
+}
