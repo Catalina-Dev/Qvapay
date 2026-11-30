@@ -253,7 +253,18 @@ if ($remoteTagLines.Count -gt 0) {
 else {
 	$localTag = (Invoke-Git -Arguments @('tag', '--list', $tag)).Output
 	if ([string]::IsNullOrWhiteSpace($localTag)) {
-		$null = Invoke-Git -Arguments @('tag', '-a', $tag, '-m', "QvaPay release $tag", $releaseCommit)
+		$null = Invoke-Git -Arguments @(
+			'-c',
+			'user.name=github-actions[bot]',
+			'-c',
+			'user.email=41898282+github-actions[bot]@users.noreply.github.com',
+			'tag',
+			'-a',
+			$tag,
+			'-m',
+			"QvaPay release $tag",
+			$releaseCommit
+		)
 	}
 	else {
 		$localTagCommit = (Invoke-Git -Arguments @('rev-parse', "$tag^{commit}")).Output

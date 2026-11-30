@@ -54,7 +54,7 @@ En Plugins → Plugins instalados, utiliza el enlace «Ajustes» debajo del nomb
 
 WordPress consulta las versiones estables publicadas en GitHub Releases y muestra las actualizaciones disponibles en Plugins. La instalación sigue siendo manual: revisa la versión y pulsa «Actualizar ahora» cuando quieras instalarla.
 
-Las instalaciones de la versión 1.0.5 o anterior deben instalar manualmente la versión 1.0.6 una vez para incorporar el actualizador. Después, WordPress podrá ofrecer las siguientes versiones desde Plugins.
+Las instalaciones de la versión 1.0.5 o anterior deben instalar manualmente una vez la primera versión publicada que incluya el actualizador (1.0.6 o posterior). Después, WordPress podrá ofrecer las siguientes versiones desde Plugins.
 
 La URL callback tiene este formato:
 

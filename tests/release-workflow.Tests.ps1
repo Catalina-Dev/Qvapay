@@ -37,6 +37,13 @@ function Assert-Equal {
 	}
 }
 
+function Get-NextPatchVersion {
+	param([string]$Version)
+
+	$parts = $Version.Split('.')
+	return '{0}.{1}.{2}' -f [long]$parts[0], [long]$parts[1], ([long]$parts[2] + 1)
+}
+
 $repositoryRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $temporaryRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("qvapay-release-workflow-" + [guid]::NewGuid().ToString('N'))
 $workingRepository = Join-Path $temporaryRoot 'working'
@@ -69,6 +76,18 @@ try {
 		$workflow -notmatch 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683'
 	) {
 		throw 'GitHub release workflow is missing its branch, queue, permission, or pinned-checkout safeguards.'
+	}
+
+	$sourcePlugin = [System.IO.File]::ReadAllText((Join-Path $repositoryRoot 'qvapay-woocommerce.php'))
+	$sourceVersionMatch = [regex]::Match($sourcePlugin, '(?m)^\s*\* Version:\s*(\d+\.\d+\.\d+)\s*$')
+	if (-not $sourceVersionMatch.Success) {
+		throw 'Could not read the source plugin version for release sequence tests.'
+	}
+	$expectedVersions = @()
+	$expectedVersion = $sourceVersionMatch.Groups[1].Value
+	for ($index = 0; $index -lt 3; $index++) {
+		$expectedVersion = Get-NextPatchVersion -Version $expectedVersion
+		$expectedVersions += $expectedVersion
 	}
 
 	New-Item -ItemType Directory -Path $temporaryRoot -Force | Out-Null
@@ -197,12 +216,12 @@ exit /b %errorlevel%
 
 	Invoke-Publish -SourceSha $firstSourceSha
 	$firstVersion = [regex]::Match((Get-Content -LiteralPath (Join-Path $workingRepository 'qvapay-woocommerce.php') -Raw), '(?m)^\s*\* Version:\s*(\d+\.\d+\.\d+)\s*$').Groups[1].Value
-	Assert-Equal '1.0.6' $firstVersion 'The first main push did not create version 1.0.6.'
+	Assert-Equal $expectedVersions[0] $firstVersion 'The first main push did not increment the patch version.'
 
 	Invoke-Publish -SourceSha $firstSourceSha
 	$afterRetry = Get-Content -LiteralPath $githubStatePath -Raw | ConvertFrom-Json
 	Assert-Equal '1' ([string]@($afterRetry.releases).Count) 'Retry created a duplicate release.'
-	Assert-Equal '1.0.6' ([regex]::Match((Get-Content -LiteralPath (Join-Path $workingRepository 'qvapay-woocommerce.php') -Raw), '(?m)^\s*\* Version:\s*(\d+\.\d+\.\d+)\s*$').Groups[1].Value) 'Retry incremented the version twice.'
+	Assert-Equal $expectedVersions[0] ([regex]::Match((Get-Content -LiteralPath (Join-Path $workingRepository 'qvapay-woocommerce.php') -Raw), '(?m)^\s*\* Version:\s*(\d+\.\d+\.\d+)\s*$').Groups[1].Value) 'Retry incremented the version twice.'
 
 	Invoke-TestGit -WorkingDirectory $workingRepository -Arguments @('checkout', 'main') | Out-Null
 	[System.IO.File]::WriteAllText((Join-Path $workingRepository 'source-change.txt'), 'second source push', (New-Object System.Text.UTF8Encoding($false)))
@@ -211,7 +230,7 @@ exit /b %errorlevel%
 	Invoke-TestGit -WorkingDirectory $workingRepository -Arguments @('push', 'origin', 'main') | Out-Null
 	$secondSourceSha = Invoke-TestGit -WorkingDirectory $workingRepository -Arguments @('rev-parse', 'HEAD')
 	Invoke-Publish -SourceSha $secondSourceSha
-	Assert-Equal '1.0.7' ([regex]::Match((Get-Content -LiteralPath (Join-Path $workingRepository 'qvapay-woocommerce.php') -Raw), '(?m)^\s*\* Version:\s*(\d+\.\d+\.\d+)\s*$').Groups[1].Value) 'Second push did not increment the patch.'
+	Assert-Equal $expectedVersions[1] ([regex]::Match((Get-Content -LiteralPath (Join-Path $workingRepository 'qvapay-woocommerce.php') -Raw), '(?m)^\s*\* Version:\s*(\d+\.\d+\.\d+)\s*$').Groups[1].Value) 'Second push did not increment the patch.'
 
 	Invoke-TestGit -WorkingDirectory $workingRepository -Arguments @('checkout', 'main') | Out-Null
 	[System.IO.File]::WriteAllText((Join-Path $workingRepository 'source-change.txt'), 'third source push', (New-Object System.Text.UTF8Encoding($false)))
@@ -219,6 +238,8 @@ exit /b %errorlevel%
 	Invoke-TestGit -WorkingDirectory $workingRepository -Arguments @('commit', '-m', 'Add third source change') | Out-Null
 	Invoke-TestGit -WorkingDirectory $workingRepository -Arguments @('push', 'origin', 'main') | Out-Null
 	$thirdSourceSha = Invoke-TestGit -WorkingDirectory $workingRepository -Arguments @('rev-parse', 'HEAD')
+	Invoke-TestGit -WorkingDirectory $workingRepository -Arguments @('config', '--unset', 'user.name') | Out-Null
+	Invoke-TestGit -WorkingDirectory $workingRepository -Arguments @('config', '--unset', 'user.email') | Out-Null
 
 	$env:FAKE_GH_FAIL_CREATE_ONCE = 'true'
 	$interruptedAsExpected = $false
@@ -238,9 +259,9 @@ exit /b %errorlevel%
 	Invoke-Publish -SourceSha $thirdSourceSha
 	$finalState = Get-Content -LiteralPath $githubStatePath -Raw | ConvertFrom-Json
 	Assert-Equal '3' ([string]@($finalState.releases).Count) 'Sequential pushes and retry produced an unexpected release count.'
-	Assert-Equal '1.0.8' ([regex]::Match((Get-Content -LiteralPath (Join-Path $workingRepository 'qvapay-woocommerce.php') -Raw), '(?m)^\s*\* Version:\s*(\d+\.\d+\.\d+)\s*$').Groups[1].Value) 'Retry after release interruption incremented the patch twice.'
+	Assert-Equal $expectedVersions[2] ([regex]::Match((Get-Content -LiteralPath (Join-Path $workingRepository 'qvapay-woocommerce.php') -Raw), '(?m)^\s*\* Version:\s*(\d+\.\d+\.\d+)\s*$').Groups[1].Value) 'Retry after release interruption incremented the patch twice.'
 
-	foreach ($expectedTag in @('v1.0.6', 'v1.0.7', 'v1.0.8')) {
+	foreach ($expectedTag in @($expectedVersions | ForEach-Object { "v$_" })) {
 		$tagRows = Invoke-TestGit -WorkingDirectory $workingRepository -Arguments @('ls-remote', '--tags', 'origin', "refs/tags/$expectedTag", "refs/tags/$expectedTag^{}")
 		if ([string]::IsNullOrWhiteSpace($tagRows)) {
 			throw "Expected remote tag '$expectedTag' was not created."
