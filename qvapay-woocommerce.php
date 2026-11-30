@@ -3,7 +3,7 @@
  * Plugin Name: QvaPay Gateway para WooCommerce
  * Plugin URI: https://www.qvapay.com/docs/integrations/woocommerce
  * Description: Acepta pagos de QvaPay en WooCommerce con confirmación segura por webhook.
- * Version: 1.0.9
+ * Version: 1.0.10
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * WC requires at least: 8.0
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'QVAPAY_WC_VERSION', '1.0.9' );
+define( 'QVAPAY_WC_VERSION', '1.0.10' );
 define( 'QVAPAY_WC_FILE', __FILE__ );
 define( 'QVAPAY_WC_PATH', plugin_dir_path( __FILE__ ) );
 define( 'QVAPAY_WC_URL', plugin_dir_url( __FILE__ ) );
