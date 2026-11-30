@@ -7,6 +7,7 @@
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * WC requires at least: 8.0
+ * Update URI: https://github.com/Catalina-Dev/Qvapay
  * Author: Catalina Dev
  * Text Domain: qvapay-woocommerce
  * Domain Path: /languages
@@ -19,6 +20,9 @@ define( 'QVAPAY_WC_VERSION', '1.0.5' );
 define( 'QVAPAY_WC_FILE', __FILE__ );
 define( 'QVAPAY_WC_PATH', plugin_dir_path( __FILE__ ) );
 define( 'QVAPAY_WC_URL', plugin_dir_url( __FILE__ ) );
+
+require_once QVAPAY_WC_PATH . 'includes/class-qvapay-updater.php';
+QVAPAY_WC_Updater::init();
 
 add_action(
 	'before_woocommerce_init',

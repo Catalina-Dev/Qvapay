@@ -52,7 +52,9 @@ En Plugins → Plugins instalados, utiliza el enlace «Ajustes» debajo del nomb
 
 == Actualizaciones automáticas ==
 
-El control de actualizaciones automáticas pertenece a WordPress y requiere que exista un proveedor de actualizaciones que informe a WordPress de las versiones y los paquetes disponibles. Subir este ZIP manualmente no configura dicho proveedor. Para publicar actualizaciones automáticas de Catalina Dev hace falta conectar el plugin a un repositorio público de GitHub Releases. Hasta que se configure esa fuente, instala las nuevas versiones manualmente.
+WordPress consulta las versiones estables publicadas en GitHub Releases y muestra las actualizaciones disponibles en Plugins. La instalación sigue siendo manual: revisa la versión y pulsa «Actualizar ahora» cuando quieras instalarla.
+
+Las instalaciones de la versión 1.0.5 o anterior deben instalar manualmente la versión 1.0.6 una vez para incorporar el actualizador. Después, WordPress podrá ofrecer las siguientes versiones desde Plugins.
 
 La URL callback tiene este formato:
 
@@ -91,6 +93,9 @@ Activa «Registro de diagnóstico» en los ajustes y consulta WooCommerce → Es
 Comprueba primero las credenciales, la moneda USD, HTTPS y que la Callback URL de la App de QvaPay coincida con la mostrada en WooCommerce.
 
 == Changelog ==
+
+= 1.0.6 =
+* Añade actualizaciones desde las releases estables de GitHub y prepara el ZIP instalable al publicar cambios en main.
 
 = 1.0.5 =
 * Serializa la confirmación de webhooks por pedido para evitar procesamientos de pago concurrentes duplicados.

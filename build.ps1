@@ -1,7 +1,27 @@
+param(
+	[string]$PackageVersion
+)
+
 $ErrorActionPreference = 'Stop'
 
 $pluginSlug = 'qvapay-woocommerce'
-$version = '1.0.5'
+$pluginFile = Join-Path $PSScriptRoot 'qvapay-woocommerce.php'
+$pluginContents = [System.IO.File]::ReadAllText($pluginFile)
+$pluginVersionMatch = [regex]::Match($pluginContents, '(?m)^\s*\* Version:\s*(\d+\.\d+\.\d+)\s*$')
+if (-not $pluginVersionMatch.Success) {
+	throw 'Could not read the plugin header version.'
+}
+
+$pluginVersion = $pluginVersionMatch.Groups[1].Value
+if ([string]::IsNullOrWhiteSpace($PackageVersion)) {
+	$PackageVersion = $pluginVersion
+}
+
+if ($PackageVersion -notmatch '^\d+\.\d+\.\d+$' -or $PackageVersion -cne $pluginVersion) {
+	throw "Package version '$PackageVersion' must match the plugin header version '$pluginVersion'."
+}
+
+$version = $PackageVersion
 $outputDirectory = Join-Path $PSScriptRoot 'dist'
 $stagingDirectory = Join-Path $outputDirectory $pluginSlug
 $archivePath = Join-Path $outputDirectory "$pluginSlug-$version.zip"
