@@ -436,7 +436,7 @@ class QVAPAY_WC_Gateway extends WC_Payment_Gateway {
 			return '';
 		}
 
-		return '<img src="' . esc_url( $this->icon ) . '" alt="' . esc_attr__( 'QvaPay', 'qvapay-woocommerce' ) . '" class="qvapay-wc-icon" />';
+		return '<img src="' . esc_url( $this->icon ) . '" alt="' . esc_attr__( 'QvaPay', 'qvapay-woocommerce' ) . '" class="qvapay-wc-icon" width="22" height="22" />';
 	}
 
 	public function log( $message, $level = 'info' ) {

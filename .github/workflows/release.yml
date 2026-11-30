@@ -35,6 +35,10 @@ jobs:
         shell: pwsh
         run: php tests/update-provider.php
 
+      - name: Test classic checkout logo size
+        shell: pwsh
+        run: php tests/gateway-icon.php
+
       - name: Test release sequencing and retries
         shell: pwsh
         run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\release-workflow.Tests.ps1
